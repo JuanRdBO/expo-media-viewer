@@ -305,6 +305,7 @@ class VideoViewerController: UIViewController {
     }
 
     private func setupPlayerViewController() {
+        MediaViewerVideoPlaybackSession.preparePlaybackAudioSession()
         let avPlayer = sharedSession?.player ?? AVPlayer()
         avPlayer.actionAtItemEnd = .none
         avPlayer.automaticallyWaitsToMinimizeStalling = true

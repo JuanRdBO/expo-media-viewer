@@ -9,7 +9,7 @@ import type {
   MediaViewerVideoErrorEvent,
 } from "./MediaViewer.types";
 import { useMediaViewerRenderItem } from "./MediaViewerRenderItem";
-import { normalizeItems } from "./MediaViewerShared";
+import { claimThumbnailTouch, normalizeItems } from "./MediaViewerShared";
 
 type NativeMediaViewerProps = {
   index: number;
@@ -22,6 +22,7 @@ type NativeMediaViewerProps = {
   onIndexChange?: (event: MediaViewerIndexChangedEvent) => void;
   onVideoError?: (event: MediaViewerVideoErrorEvent) => void;
   style?: ViewStyle;
+  onStartShouldSetResponder?: () => boolean;
   children: React.ReactNode;
 };
 
@@ -67,6 +68,7 @@ function MediaViewer<TItem extends MediaViewerItem = MediaViewerItem>({
         onVideoError={onVideoError}
         thumbnailAnchorJson={thumbnailAnchorJson}
         style={style}
+        onStartShouldSetResponder={claimThumbnailTouch}
       >
         {children}
       </NativeMediaViewer>
