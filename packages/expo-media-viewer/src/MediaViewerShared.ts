@@ -89,6 +89,12 @@ function mergeHeaders(
   return Object.keys(headers).length > 0 ? headers : undefined;
 }
 
+// The native frame claims the JS responder for its own touches. Otherwise a
+// pressable ancestor, such as a list row, also handles the tap, and on Android
+// React Native intercepts the gesture at the first move, which cancels the
+// frame's native click before the viewer opens.
+export const claimThumbnailTouch = () => true;
+
 export function toFrameStyle(options: MediaViewerRenderItemOptions): ViewStyle {
   const frame = options.frame;
   return {

@@ -132,6 +132,22 @@ final class MediaViewerVideoPlaybackSession {
     }
   }
 
+  // A video the user opens should be heard, as in Photos. The default
+  // soloAmbient category, and ambient, are muted by the silent switch, so move
+  // to playback. A category the app chose for playing or recording is kept.
+  // The fullscreen controller calls this for every video, with or without a
+  // shared preview session.
+  static func preparePlaybackAudioSession() {
+    let session = AVAudioSession.sharedInstance()
+    guard session.category == .soloAmbient || session.category == .ambient else { return }
+    do {
+      try session.setCategory(.playback, mode: .moviePlayback)
+      try session.setActive(true)
+    } catch {
+      // Playback still runs; it only follows the silent switch as before.
+    }
+  }
+
   func detachFullscreen(_ controller: AVPlayerViewController?) {
     guard let controller, attachedFullscreenController === controller else { return }
     if controller.player === player {
